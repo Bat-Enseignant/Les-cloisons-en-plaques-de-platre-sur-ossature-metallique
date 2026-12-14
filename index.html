@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les cloisons en plaques de plâtre</title>
+<meta name="claude:search" content="Cours interactif de lycée professionnel sur les cloisons en plaques de plâtre sur ossature métallique : 72/48, 98/48, séparative à double ossature, cloison sous rampant, cloison avec porte et cloison de salle d’eau. Maquette 3D avec vue éclatée et phases de chantier, coupes de principe, exercices de quantités et quiz.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/700.css">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg: light-dark(#f3f1ec,#15171a);
+  --panel: light-dark(#ffffff,#1e2125);
+  --panel2: light-dark(#f8f6f2,#24282d);
+  --ink: light-dark(#1c1f23,#e9e7e2);
+  --mute: light-dark(#5b6169,#a3a9b1);
+  --line: light-dark(#dcd8cf,#343940);
+  --acc: light-dark(#c2501c,#ff8c4f);
+  --acc-soft: light-dark(#fbe7dc,#3b2a20);
+  --blue: light-dark(#1f5f8b,#73b6e2);
+  --ok: light-dark(#2e7d32,#7fd283);
+  --warn: light-dark(#a86400,#ffbb55);
+  --bad: light-dark(#c62828,#ff7d7d);
+  --view: light-dark(#e8e5de,#1b1e22);
+  --red: light-dark(#d32f2f,#ff6b6b);
+  --c1: light-dark(#1f6fb2,#6db3ee); --c2: light-dark(#d9730d,#ffa94d); --c3: light-dark(#2e8b4f,#6fd394); --c4: light-dark(#8e44ad,#c99be0);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:.01em;margin:0}
+h1{font-size:2rem;line-height:1.1}
+h2{font-size:1.55rem;margin-bottom:.6rem}
+h3{font-size:1.2rem}
+header{padding:18px 22px 8px;max-width:1500px;margin:auto}
+header p{margin:.3rem 0 0;color:var(--mute)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 22px;max-width:1500px;margin:auto}
+.tabs button{font:600 1rem "Barlow Condensed",sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{max-width:1500px;margin:auto;padding:0 22px 30px}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.vdesc{margin:0 0 8px;color:var(--mute)}
+#viewer{position:relative;height:560px;border-radius:10px;overflow:hidden;background:var(--view)}
+#viewer canvas{display:block;width:100%;height:100%;touch-action:none}
+#labels{position:absolute;inset:0;pointer-events:none}
+.lab{position:absolute;transform:translate(-50%,-120%);background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);border-left:3px solid var(--acc);padding:2px 7px;border-radius:5px;font:600 .82rem Barlow,sans-serif;white-space:nowrap}
+.lab.sel{border-left-color:var(--blue);background:var(--panel)}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0}
+.bar .sp{flex:1}
+.btn{font:600 .92rem Barlow,sans-serif;border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:6px 11px;border-radius:7px;cursor:pointer}
+.btn:hover{border-color:var(--acc)}
+.btn.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.btn.acc{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn:disabled{opacity:.45;cursor:default}
+.layers{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:.92rem}
+.layers label{display:flex;gap:5px;align-items:center;cursor:pointer}
+.explode{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:600}
+.explode input{flex:1}
+#phasebox{margin-top:10px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+#phasebox .ph-t{font:700 1.15rem "Barlow Condensed",sans-serif}
+#phasebox .vig{margin-top:6px;padding:6px 9px;border-left:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 10%,transparent);border-radius:4px;font-size:.94rem}
+.steps{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.steps button{min-width:34px}
+.side h3{margin-bottom:6px}
+#fiche{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 12px;margin-bottom:12px}
+#fiche .fam{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);font-weight:600}
+#fiche .nm{font:700 1.35rem "Barlow Condensed",sans-serif;margin:2px 0 4px}
+#fiche .tip{margin-top:6px;padding:6px 9px;border-left:3px solid var(--blue);background:color-mix(in srgb,var(--blue) 9%,transparent);border-radius:4px}
+#fiche .cot{margin-top:6px;font-size:.92rem;color:var(--mute)}
+#list ul{margin:2px 0 8px;padding-left:18px}
+#list li{cursor:pointer;padding:1px 0}
+#list li:hover,#list li.sel{color:var(--acc)}
+#list .fh{font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-top:4px}
+section{margin-top:18px}
+.geo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sl{margin-bottom:10px}
+.sl label{display:flex;justify-content:space-between;font-weight:600}
+.sl input[type=range]{width:100%}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:10px}
+.key{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.key b{display:block;font:700 1.35rem "Barlow Condensed",sans-serif}
+.key span{font-size:.85rem;color:var(--mute)}
+.verd{padding:6px 10px;border-radius:6px;margin-bottom:6px;font-size:.94rem;border-left:4px solid}
+.verd.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.verd.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 11%,transparent)}
+.verd.info{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 9%,transparent)}
+.svgs{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.svgs svg{width:100%;height:auto;background:var(--panel2);border:1px solid var(--line);border-radius:8px}
+.cap{font-size:.88rem;color:var(--mute);margin-top:4px}
+.ex{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px;background:var(--panel2)}
+.ex h3{margin-bottom:4px}
+.ex .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.ex input[type=text]{font:inherit;width:120px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+.fb{margin-top:6px;font-size:.95rem}
+.fb.ok{color:var(--ok)} .fb.no{color:var(--bad)}
+.k1{color:var(--c1);font-weight:600}.k2{color:var(--c2);font-weight:600}.k3{color:var(--c3);font-weight:600}.k4{color:var(--c4);font-weight:600}
+.hint{color:var(--blue);margin-top:6px;font-size:.95rem}
+.corr{margin-top:6px;padding:7px 10px;background:var(--panel);border:1px dashed var(--line);border-radius:6px;font-size:.95rem}
+.ex svg{max-width:460px;width:100%;height:auto;display:block;margin-top:8px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+#quiz .q{font:600 1.15rem Barlow,sans-serif;margin:8px 0}
+#quiz .ch{display:grid;gap:6px}
+#quiz .ch button{text-align:left;font:inherit;padding:8px 11px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);color:var(--ink);cursor:pointer}
+#quiz .ch button.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+#quiz .ch button.badc{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.qhead{display:flex;justify-content:space-between;color:var(--mute);font-size:.9rem}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0}
+.prog i{display:block;height:100%;background:var(--acc)}
+.qexp{margin-top:8px;padding:8px 10px;border-left:3px solid var(--blue);background:color-mix(in srgb,var(--blue) 9%,transparent);border-radius:4px}
+.quizon .lab{display:none}
+footer{max-width:1500px;margin:10px auto 30px;padding:0 22px;color:var(--mute);font-size:.9rem}
+@media (max-width:1000px){
+  .grid,.geo,.svgs{grid-template-columns:1fr}
+  #viewer{height:420px}
+  h1{font-size:1.6rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Les cloisons en plaques de plâtre sur ossature métallique</h1>
+  <p>Repère les éléments, monte la cloison étape par étape, puis calcule les quantités.</p>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<main>
+  <div class="grid">
+    <div class="card">
+      <p class="vdesc" id="vdesc"></p>
+      <div class="bar" id="subtypes" style="margin:0 0 8px"></div>
+      <div id="viewer"><div id="labels"></div></div>
+      <div class="bar" id="views"></div>
+      <div class="bar">
+        <button class="btn on" id="mEx">Vue éclatée</button>
+        <button class="btn" id="mPh">Phases de chantier</button>
+        <span class="sp"></span>
+        <button class="btn acc" id="assemble">Assembler pièce par pièce</button>
+      </div>
+      <div id="exBox">
+        <div class="explode">Éclaté <input type="range" id="exp" min="0" max="1" step="0.01" value="0"></div>
+        <div class="layers" id="layers"></div>
+      </div>
+      <div id="phasebox" hidden></div>
+    </div>
+    <aside class="card side">
+      <h3>Fiche de l’élément</h3>
+      <div id="fiche"></div>
+      <h3>Éléments de la maquette</h3>
+      <div id="list"></div>
+    </aside>
+  </div>
+
+  <section class="card">
+    <h2>Géométrie de la cloison</h2>
+    <div class="geo">
+      <div id="sliders"></div>
+      <div><div class="keys" id="keys"></div><div id="verdicts"></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Dessins de principe</h2>
+    <div class="svgs">
+      <div><div id="svgElev"></div><div class="cap">Élévation vue côté face B : montants en pointillé, joints des plaques en trait plein.</div></div>
+      <div><div id="svgPied"></div><div class="cap">Coupe verticale en pied de cloison (non à l’échelle des hauteurs).</div></div>
+    </div>
+    <div style="margin-top:14px" id="svgPlan"></div>
+    <div class="cap">Coupe horizontale (vue en plan) des premiers mètres de cloison. Les épaisseurs sont dessinées 2 fois plus grandes pour être lisibles.<span id="capSad"></span></div>
+  </section>
+
+  <section class="card" id="exos">
+    <h2>À toi de calculer</h2>
+    <p style="margin-top:0;color:var(--mute)">Écris ta réponse (la virgule est acceptée), puis clique sur « Vérifier ». La correction s’affiche après un premier essai.</p>
+    <div id="exList"></div>
+  </section>
+
+  <section class="card" id="quiz">
+    <h2>Quiz</h2>
+    <div id="quizBody"></div>
+  </section>
+</main>
+<footer id="foot">
+  <b>Limites du modèle pédagogique.</b> La maquette simplifie les profilés (épaisseur d’acier agrandie, pas de lèvres de retour sur les montants, pas de cheville dessinée). Les hauteurs limites, les entraxes, la fixation des rails et les performances (acoustique, feu) se lisent sur la fiche du système du fabricant et dans le NF DTU 25.41. Toutes les cloisons sont montrées avec des montants doublés dos à dos. Pour les séparatives SAD 160 et SAD 180, la composition exacte (type de plaques, entraxe, hauteur limite, performances) se lit sur la fiche du système. Dimensions de porte données pour l’exemple : elles dépendent du bloc-porte choisi.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+const T = THREE;
+const PL=0.0125, OSS=0.048, OSM=0.045, AIL=0.035, RAIL_AIL=0.028, TH=0.0015, BAND=0.003, JEU=0.01;
+const fmt=(v,d=2)=>v.toFixed(d).replace('.',',');
+const $=id=>document.getElementById(id);
+
+/* ---------- Variantes ---------- */
+const VARIANTS={
+  v72:{tab:'72/48',title:'Cloison distributive 72/48',lines:[0],A:['plaque'],B:['plaque'],iso:false,
+    desc:'Une plaque BA13 sur chaque face, une ossature de montants M48 : 48 + 2 × 12,5 ≈ 72 mm. C’est la cloison de base entre deux pièces d’un même logement.'},
+  v98:{tab:'98/48 isolée',title:'Cloison distributive 98/48 isolée',lines:[0],A:['plaque','plaque'],B:['plaque','plaque'],iso:true,
+    desc:'Deux plaques BA13 par face et 45 mm de laine minérale : 48 + 4 × 12,5 = 98 mm. Plus rigide et meilleure contre le bruit (chambre, bureau).'},
+  sad:{tab:'Séparative SAD',title:'Cloison séparative à double ossature (SAD 160 – Placo)',lines:[-0.031,0.031],A:['plaque','plaque'],B:['plaque','plaque'],iso:true,dbl:true,
+    desc:'Deux ossatures indépendantes qui ne se touchent pas, chacune faite de montants M48 doublés dos à dos, 2 plaques par face et 2 × 45 mm de laine. Épaisseur 160 mm. Elle sépare deux logements.'},
+  ramp:{tab:'Sous rampant',title:'Cloison pignon toute hauteur sous rampant',lines:[0],A:['plaque'],B:['plaque'],iso:true,ramp:true,
+    desc:'Cloison 72/48 isolée en combles, perpendiculaire au faîtage. Le rail haut suit la pente du rampant, les montants sont coupés en biais. Le rail haut est repris sur le rail de départ fixé au mur.'},
+  porte:{tab:'Avec porte',title:'Cloison 72/48 avec huisserie',lines:[0],A:['plaque'],B:['plaque'],iso:true,door:true,
+    desc:'Cloison 72/48 isolée avec une porte : huisserie, montants renforcés, traverse haute et montants d’imposte. Plaques découpées en drapeau.'},
+  sdb:{tab:'Salle d’eau',title:'Cloison de salle d’eau',lines:[0],A:['plaqueH1'],B:['plaque'],iso:true,renfort:true,spec:true,
+    desc:'Cloison 72/48 isolée : plaque hydrofuge H1 côté salle d’eau (face A), renfort pour le lavabo, protection à l’eau (SPEC) dans la zone de douche.'}
+};
+/* toutes les cloisons : montants doublés dos à dos */
+Object.values(VARIANTS).forEach(v=>v.dbl=true);
+const DOOR={c:1.8,w:0.93,h:2.10};
+/* types de séparatives à double ossature (compositions relevées sur les fiches système Placo) */
+const SAD_TYPES={
+  s160:{n:'SAD 160',A:2,B:2,vide:0.110,d:'SAD 160 : 2 plaques BA13 sur chaque face, vide intérieur de 110 mm entre les parements, 2 × 45 mm de laine. Épaisseur 160 mm.'},
+  s180:{n:'SAD 180 (3 + 3)',A:3,B:3,vide:0.105,d:'SAD 180 : 3 plaques BA13 sur chaque face, vide intérieur de 105 mm, 2 × 45 mm de laine. Épaisseur 180 mm. Plus de masse, donc plus d’isolation et une meilleure tenue au feu.'},
+  s180a:{n:'SAD 180 (2 + 3)',A:2,B:3,vide:0.1175,d:'SAD 180 dissymétrique : 2 plaques BA13 sur une face, 3 sur l’autre, vide intérieur d’environ 118 mm, 2 × 45 mm de laine. Épaisseur 180 mm. Des faces différentes évitent que les deux parements vibrent de la même façon.'}
+};
+let sadT='s160';
+function applySad(){ const t=SAD_TYPES[sadT], v=VARIANTS.sad, zc=t.vide/2-0.024;
+  v.A=Array(t.A).fill('plaque'); v.B=Array(t.B).fill('plaque'); v.lines=[-zc,zc]; v.vide=t.vide;
+  v.title='Cloison séparative à double ossature ('+t.n+' – Placo)';
+  v.desc='Deux ossatures indépendantes qui ne se touchent pas, chacune faite de montants M48 doublés dos à dos. '+t.d+' Elle sépare deux logements.'; }
+applySad();
+
+/* ---------- Dictionnaire des éléments ---------- */
+const K={
+ sol:{fam:'Support',name:'Sol (dalle)',col:0xa9a59c,def:'Plancher porteur sur lequel le rail bas est fixé.',tip:'Le sol doit être propre, sec et plan avant le traçage.'},
+ mur:{fam:'Support',name:'Mur existant',col:0xbcae9f,def:'Mur maçonné contre lequel la cloison démarre.',tip:'On y fixe le rail de départ, avec une bande résiliente entre les deux.'},
+ plafond:{fam:'Support',name:'Plafond',col:0xd6d3cc,def:'Support sur lequel le rail haut est fixé.',tip:'La fixation du rail haut doit tenir dans un support solide.'},
+ rampant:{fam:'Support',name:'Rampant',col:0xd2c7b3,def:'Plafond incliné qui suit la pente de la toiture, dans les combles aménagés.',tip:'Le rail haut se fixe dans le rampant, à l’aplomb du trait tracé au sol.'},
+ trace:{fam:'Traçage',name:'Trait de traçage',col:0xe53935,def:'Ligne tracée au sol (cordeau ou laser) puis reportée au plafond, qui donne la position exacte des faces de la cloison.',tip:'On trace les deux faces de la cloison et l’emplacement des portes.'},
+ bande:{fam:'Ossature',name:'Bande résiliente',col:0x37424d,def:'Bande souple collée sous les rails et derrière le rail de départ, entre l’ossature et le support.',tip:'Elle limite la transmission des bruits vers la structure et rend le contact étanche à l’air. Elle doit être continue.'},
+ rail_bas:{fam:'Ossature',name:'Rail bas (R48)',col:0x9aa3ad,def:'Profilé en U de 48 mm fixé au sol, dans lequel s’emboîtent les montants.',tip:'Fixé au support par chevilles, à l’entraxe donné par la fiche du système (souvent 0,60 m environ).'},
+ rail_haut:{fam:'Ossature',name:'Rail haut (R48)',col:0x9aa3ad,def:'Profilé en U fixé au plafond (ou au rampant), ailes vers le bas.',tip:'Sous rampant il suit la pente ; au changement de pente on entaille ses ailes et on plie l’âme.'},
+ depart:{fam:'Ossature',name:'Rail de départ',col:0x8b96a3,def:'Rail (ou montant) fixé verticalement contre le mur existant, au début de la cloison.',tip:'Sous rampant, le rail haut incliné vient se reprendre sur lui : ailes entaillées, emboîtement, puis sertissage ou vis.'},
+ montant:{fam:'Ossature',name:'Montant (M48)',col:0xb7bec7,def:'Profilé en C vertical emboîté dans les rails haut et bas. Il porte les plaques. Ici, les montants sont doublés dos à dos : deux C dont les âmes se touchent.',tip:'Tous les montants ont l’ouverture dans le même sens. Il faut un montant sous chaque joint vertical de plaques.'},
+ montant_renf:{fam:'Ossature',name:'Montant renforcé d’huisserie',col:0x7d8894,def:'Montant doublé (deux montants emboîtés en caisson) ou renfort, de chaque côté de la porte.',tip:'Il reprend les chocs et le poids de la porte : un montant simple se déformerait.'},
+ linteau:{fam:'Ossature',name:'Traverse haute (linteau)',col:0x8b96a3,def:'Morceau de rail posé au-dessus de la porte, entre les deux montants renforcés.',tip:'On découpe ses ailes et on plie l’âme à chaque bout pour le visser sur les montants.'},
+ imposte:{fam:'Ossature',name:'Montant d’imposte',col:0xb7bec7,def:'Petit montant entre la traverse haute et le rail haut, au-dessus de la porte.',tip:'Il reçoit le joint des plaques en drapeau au-dessus de la porte.'},
+ huisserie:{fam:'Menuiserie',name:'Huisserie',col:0x5f6d7b,def:'Cadre métallique fixe (bâti) dans lequel la porte est suspendue. Il embrasse l’épaisseur de la cloison.',tip:'Elle se pose et se règle (aplomb, équerre) avec l’ossature, avant les plaques.'},
+ renfort:{fam:'Ossature',name:'Renfort pour charge lourde',col:0xb8864e,def:'Traverse (bois ou métal) fixée entre deux montants à la hauteur d’un équipement lourd (lavabo, meuble haut).',tip:'Il se pose avant de fermer la cloison : après, c’est trop tard.'},
+ isolant:{fam:'Isolant',name:'Laine minérale 45 mm',col:0xe3c35a,def:'Isolant souple glissé dans le vide entre les montants.',tip:'Elle absorbe le bruit dans la cloison. Elle ne porte rien : elle doit remplir tout le vide, sans trou ni tassement.'},
+ plaque:{fam:'Parement',name:'Plaque de plâtre BA13',col:0xdedbd3,def:'Plaque de 12,5 mm d’épaisseur, 1,20 m de large, à bords amincis (BA) pour noyer la bande à joint.',tip:'Vissée sur les montants, bords verticaux sur un montant. Les joints sont décalés d’une couche à l’autre et d’une face à l’autre.'},
+ plaqueH1:{fam:'Parement',name:'Plaque hydrofuge H1',col:0x8fbd8a,def:'Plaque traitée pour résister à l’humidité (carton souvent vert).',tip:'Elle se pose dans les pièces humides comme la salle d’eau. Classement exact du local à vérifier dans le DTU.'},
+ vis:{fam:'Finition',name:'Vis TTPC',col:0x3d4146,def:'Vis tête trompette pointe clou, pour fixer les plaques sur les montants.',tip:'TTPC 25 pour une plaque, TTPC 35 pour la 2e plaque d’un parement double. La tête affleure sans déchirer le carton.'},
+ joint:{fam:'Finition',name:'Bande à joint + enduit',col:0xfaf8f2,def:'Bande papier noyée dans l’enduit sur les bords amincis, puis passes de finition.',tip:'Elle évite les fissures entre plaques. On respecte le séchage entre les passes, puis on ponce.'},
+ gaine:{fam:'Réseaux',name:'Gaine électrique',col:0x3a7bd5,def:'Conduit souple qui protège les fils électriques dans le vide de la cloison.',tip:'Elle passe dans les lumières (trous) des montants, avant la pose de la 2e face.'},
+ boitier:{fam:'Réseaux',name:'Boîtier d’encastrement',col:0xe07b2a,def:'Boîtier pour cloison sèche, fixé dans la plaque par griffes, qui reçoit une prise ou un interrupteur.',tip:'Dans une cloison séparative, deux boîtiers ne sont jamais dos à dos.'},
+ spec:{fam:'Finition',name:'SPEC',col:0x4f86c6,def:'Système de protection à l’eau sous carrelage : produit étanche appliqué sur les plaques dans la zone de douche.',tip:'Il protège les plaques des projections d’eau. Il se pose avant le carrelage.'}
+};
+const LAYERS=[
+ ['support','Support'],['ossature','Ossature'],['isolant','Isolant'],['faceA','Plaques face A'],['faceB','Plaques face B'],
+ ['reseaux','Réseaux'],['finitions','Finitions'],['transp','Plaques transparentes'],['labels','Étiquettes']];
+const LAYER_OF={sol:'support',mur:'support',plafond:'support',rampant:'support',trace:'support',bande:'ossature',rail_bas:'ossature',rail_haut:'ossature',depart:'ossature',montant:'ossature',montant_renf:'ossature',linteau:'ossature',imposte:'ossature',huisserie:'ossature',renfort:'ossature',isolant:'isolant',gaine:'reseaux',boitier:'reseaux',vis:'finitions',joint:'finitions',spec:'finitions'};
+const layerOn={support:true,ossature:true,isolant:true,faceA:true,faceB:true,reseaux:true,finitions:true,transp:false,labels:true};
+
+const PHASES=[
+ {n:'Traçage',t:'On trace au sol la position des deux faces de la cloison (cordeau ou laser), puis on reporte le tracé au plafond, à l’aplomb. On repère aussi les portes.',v:'Le report au plafond se fait au laser ou au fil à plomb : une cloison hors d’aplomb se voit tout de suite.',x:{ramp:'Sous rampant, le tracé est reporté sur le rampant, à l’aplomb du trait au sol.'}},
+ {n:'Rails et bande résiliente',t:'On colle la bande résiliente sur les rails, puis on fixe le rail bas au sol, le rail haut au plafond et le rail de départ contre le mur.',v:'Fixations à l’entraxe de la fiche du système et près des extrémités ; bande continue, sans interruption.',x:{ramp:'Le rail haut suit la pente : il est fixé dans le rampant, puis repris sur le rail de départ (ailes entaillées, emboîtement, sertissage ou vis). Au changement de pente, ailes entaillées et âme pliée.',sad:'Deux files de rails parallèles séparées par un vide : elles ne doivent jamais se toucher.',porte:'Le rail bas est coupé au droit de la porte.'}},
+ {n:'Montants',t:'Les montants, doublés dos à dos, sont emboîtés dans les rails à l’entraxe prévu. Il faut un montant sous chaque joint vertical de plaques.',v:'Couper les montants quelques millimètres plus courts que la hauteur entre rails pour les emboîter sans forcer.',x:{porte:'Huisserie posée et réglée (aplomb, équerre), montants renforcés de chaque côté, traverse haute et montants d’imposte.',ramp:'Chaque montant a sa propre hauteur : on le mesure à sa place et on coupe le haut en biais selon la pente. Un montant est ajouté au changement de pente.',sad:'Dans chaque ossature, les montants sont doublés dos à dos. Les deux ossatures sont montées sans aucun contact entre elles.'}},
+ {n:'Réseaux et renforts',t:'Les gaines électriques passent dans les lumières des montants. Les renforts pour charges lourdes se posent maintenant.',v:'Tout ce qui se trouve dans la cloison doit être en place avant de la fermer.',x:{sdb:'Renfort entre deux montants, à la hauteur du lavabo.',sad:'Dans une séparative, les boîtiers ne sont jamais dos à dos.'}},
+ {n:'Première face',t:'On visse les plaques de la face A sur les montants (vis TTPC). Les bords verticaux tombent sur un montant.',v:'Laisser environ 1 cm entre le bas des plaques et le sol (lève-plaque).',x:{v98:'2 plaques par face : les joints de la 2e couche sont décalés par rapport à la 1re.',sad:'2 plaques par face : les joints de la 2e couche sont décalés par rapport à la 1re.',sdb:'Côté salle d’eau : plaques hydrofuges H1.'}},
+ {n:'Isolant',t:'La laine minérale est glissée entre les montants, sur toute la hauteur.',v:'Pas de vide ni de tassement : un trou dans l’isolant laisse passer le bruit.',x:{v72:'Pas d’isolant dans cette version de la 72/48 (on peut en ajouter 45 mm).',sad:'Une couche de laine dans chaque ossature.'}},
+ {n:'Deuxième face',t:'On ferme la cloison avec les plaques de la face B, puis on découpe les trous des boîtiers.',v:'Les joints de la face B sont décalés par rapport à ceux de la face A.',x:{porte:'Autour de la porte, plaques découpées « en drapeau » : le joint tombe au-dessus de la porte, jamais dans le prolongement des montants d’huisserie.'}},
+ {n:'Joints et finitions',t:'Bande à joint noyée dans l’enduit sur les bords amincis, puis passes de finition et ponçage. Les têtes de vis sont enduites.',v:'Respecter le temps de séchage entre les passes.',x:{sdb:'Le SPEC est appliqué dans la zone de douche avant le carrelage.'}}
+];
+
+/* ---------- Scène ---------- */
+const viewer=$('viewer');
+const renderer=new T.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=T.PCFSoftShadowMap;
+viewer.insertBefore(renderer.domElement,viewer.firstChild);
+const scene=new T.Scene();
+const th=document.documentElement.dataset.theme; const dark=th?th==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+renderer.setClearColor(dark?0x1b1e22:0xe8e5de,1);
+const camera=new T.PerspectiveCamera(40,1,0.02,100);
+const controls=new T.OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;
+scene.add(new T.HemisphereLight(0xffffff,0x8a8478,0.75));
+const sun=new T.DirectionalLight(0xffffff,0.75); sun.position.set(3,6,5); sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048); sun.shadow.radius=4; Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5,near:0.5,far:20});
+scene.add(sun); scene.add(sun.target);
+const group=new T.Group(); scene.add(group);
+
+function noiseTex(base,amp,size=128){
+  const c=document.createElement('canvas'); c.width=c.height=size; const g=c.getContext('2d');
+  const im=g.createImageData(size,size);
+  for(let i=0;i<size*size;i++){const n=base+(Math.random()-0.5)*amp; im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=n; im.data[i*4+3]=255;}
+  g.putImageData(im,0,0); const t=new T.CanvasTexture(c); t.wrapS=t.wrapT=T.RepeatWrapping; t.repeat.set(4,4); return t;
+}
+function woolTex(){
+  const c=document.createElement('canvas'); c.width=c.height=128; const g=c.getContext('2d');
+  g.fillStyle='#ddd'; g.fillRect(0,0,128,128);
+  for(let i=0;i<500;i++){g.strokeStyle=`rgba(255,255,255,${Math.random()*.6})`;g.beginPath();const x=Math.random()*128,y=Math.random()*128;g.moveTo(x,y);g.quadraticCurveTo(x+Math.random()*20-10,y+Math.random()*20-10,x+Math.random()*30-15,y+Math.random()*30-15);g.stroke();}
+  const t=new T.CanvasTexture(c); t.wrapS=t.wrapT=T.RepeatWrapping; t.repeat.set(6,6); return t;
+}
+const TEX={concrete:noiseTex(200,40),paper:noiseTex(235,14),wool:woolTex()};
+function mat(kind){
+  const k=K[kind]; const o={color:k.col,roughness:0.85,metalness:0};
+  if(['rail_bas','rail_haut','depart','montant','montant_renf','linteau','imposte','huisserie'].includes(kind)){o.metalness=0.55;o.roughness=0.38;}
+  if(kind==='sol'||kind==='mur') o.map=TEX.concrete;
+  if(kind==='plaque'||kind==='plaqueH1') o.map=TEX.paper;
+  if(kind==='isolant') o.map=TEX.wool;
+  if(kind==='plafond'||kind==='rampant'){o.transparent=true;o.opacity=0.22;o.depthWrite=false;}
+  if(kind==='spec'){o.transparent=true;o.opacity=0.75;}
+  if(kind==='trace') return new T.MeshBasicMaterial({color:k.col});
+  return new T.MeshStandardMaterial(o);
+}
+
+let meshes=[], D={}, V, vk='v72';
+const P={L:4.2,H:2.5,h1:1.2,Lr:2.6,e:0.6};
+const V3=(x,y,z)=>new T.Vector3(x,y,z);
+function top(x){ if(V.ramp && x<P.Lr) return P.h1+(P.H-P.h1)*Math.max(0,x)/P.Lr; return P.H; }
+function topPts(xb,xa,d){ const r=[[xb,top(xb)-d]]; if(V.ramp && P.Lr<xb-1e-6 && P.Lr>xa+1e-6) r.push([P.Lr,P.H-d]); r.push([xa,top(xa)-d]); return r; }
+function piecePoly(xa,xb,y0,door,d){
+  const pts=[]; let lo,hi; const notch=door && (lo=Math.max(xa,door.d0))<(hi=Math.min(xb,door.d1))-1e-6;
+  if(!notch) pts.push([xa,y0],[xb,y0]);
+  else{ if(lo>xa+1e-6) pts.push([xa,y0],[lo,y0]); pts.push([lo,door.h],[hi,door.h]); if(hi<xb-1e-6) pts.push([hi,y0],[xb,y0]); }
+  return pts.concat(topPts(xb,xa,d));
+}
+function area(p){let a=0;for(let i=0;i<p.length;i++){const[q,r]=[p[i],p[(i+1)%p.length]];a+=q[0]*r[1]-r[0]*q[1];}return Math.abs(a)/2;}
+
+function add(m,kind,ex,ph,face){
+  m.userData={kind,base:m.position.clone(),ex:ex||V3(0,0,0),ph,face:face||0};
+  if(kind!=='plafond'&&kind!=='rampant'&&kind!=='trace'){m.castShadow=true;m.receiveShadow=true;}
+  group.add(m); meshes.push(m); return m;
+}
+function plateXY(pts,z0,depth,kind,ex,ph,face){
+  const s=new T.Shape(); s.moveTo(pts[0][0],pts[0][1]); for(let i=1;i<pts.length;i++) s.lineTo(pts[i][0],pts[i][1]); s.closePath();
+  const m=new T.Mesh(new T.ExtrudeGeometry(s,{depth,bevelEnabled:false}),mat(kind)); m.position.z=z0; return add(m,kind,ex,ph,face);
+}
+function box(x0,x1,y0,y1,z0,z1,kind,ex,ph,face){
+  const m=new T.Mesh(new T.BoxGeometry(x1-x0,y1-y0,z1-z0),mat(kind)); m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2); return add(m,kind,ex,ph,face);
+}
+function rail(x1,y1,x2,y2,zc,s,kind,ex,ph){
+  const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,nx=-uy*s,ny=ux*s;
+  const Pp=(t,o)=>[x1+ux*t+nx*o,y1+uy*t+ny*o];
+  plateXY([Pp(0,0),Pp(l,0),Pp(l,TH),Pp(0,TH)],zc-OSS/2,OSS,kind,ex,ph);
+  const w=[Pp(0,0),Pp(l,0),Pp(l,RAIL_AIL),Pp(0,RAIL_AIL)];
+  plateXY(w,zc-OSS/2,TH,kind,ex,ph); plateXY(w,zc+OSS/2-TH,TH,kind,ex,ph);
+  return l;
+}
+/* rail posé sur un support : la bande résiliente entre les deux */
+function supportRail(xa,ya,xb,yb,zc,s,kind,exBase,ph){
+  const dx=xb-xa,dy=yb-ya,l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,nx=-uy*s,ny=ux*s;
+  const ex=exBase.clone().add(V3(-nx*0.22,-ny*0.22,0)), exb=exBase.clone().add(V3(-nx*0.30,-ny*0.30,0));
+  plateXY([[xa,ya],[xb,yb],[xb+nx*BAND,yb+ny*BAND],[xa+nx*BAND,ya+ny*BAND]],zc-OSS/2,OSS,'bande',exb,1);
+  rail(xa+nx*BAND,ya+ny*BAND,xb+nx*BAND,yb+ny*BAND,zc,s,kind,ex,ph);
+  D.bande+=l; return l;
+}
+/* montant en C : âme en x0, ailes vers x0 + dir × 35 mm */
+function montantC(x0,dir,zc,y0,kind,ex,ph,ytop){
+  const x1=x0+dir*AIL,xl=Math.min(x0,x1),xr=Math.max(x0,x1),tl=ytop(xl),tr=ytop(xr),zw=OSM/2;
+  const w=[[xl,y0],[xr,y0],[xr,tr],[xl,tl]];
+  plateXY(w,zc-zw,TH,kind,ex,ph); plateXY(w,zc+zw-TH,TH,kind,ex,ph);
+  const a0=Math.min(x0,x0+dir*TH),a1=Math.max(x0,x0+dir*TH);
+  plateXY([[a0,y0],[a1,y0],[a1,ytop(a1)],[a0,ytop(a0)]],zc-zw,OSM,kind,ex,ph);
+  return (tl+tr)/2-y0;
+}
+function montant(xm,zc,y0,kind,ex,ph,ytop){ return montantC(xm-AIL/2,1,zc,y0,kind,ex,ph,ytop); }
+/* montants doublés dos à dos : deux C, âmes l'une contre l'autre */
+function montantDbl(xm,zc,y0,kind,ex,ph,ytop){ const h=montantC(xm,1,zc,y0,kind,ex,ph,ytop); montantC(xm,-1,zc,y0,kind,ex,ph,ytop); return 2*h; }
+function faceEdges(f,i){
+  const L=P.L; let off;
+  if(V.door) off=0.6; else off=(((f<0?0:1)+i)*P.e)%1.2;
+  const e=[0]; let x=off>1e-6?off:1.2; while(x<L-0.05){e.push(+x.toFixed(4)); x+=1.2;} e.push(L); return e;
+}
+function clearGroup(){ meshes.forEach(m=>{group.remove(m); m.geometry.dispose(); m.material.dispose();}); meshes=[]; }
+
+function build(){
+  clearGroup(); V=VARIANTS[vk]; const L=P.L;
+  D={rails:0,depart:0,bande:0,nMont:0,montH:0,nImp:0,pieces:{A:0,B:0},plArea:0,isoArea:0,edges:{},montX:[],impX:[]};
+  const halfO=V.lines.length>1?V.vide/2:0.024; D.halfO=halfO;
+  D.ep=2*halfO+PL*(V.A.length+V.B.length); const hT=D.ep/2;
+  const door=V.door?{d0:DOOR.c-DOOR.w/2,d1:DOOR.c+DOOR.w/2,h:DOOR.h}:null; D.door=door;
+  /* supports */
+  box(-0.3,L+0.5,-0.06,0,-0.9,0.9,'sol',null,0);
+  box(-0.22,0,0,V.ramp?P.h1:P.H,-0.9,0.9,'mur',null,0);
+  if(V.ramp){
+    const sl=(P.H-P.h1)/P.Lr;
+    plateXY([[-0.22,P.h1-0.22*sl],[P.Lr,P.H],[P.Lr,P.H+0.06],[-0.22,P.h1-0.22*sl+0.06]],-0.9,1.8,'rampant',null,0);
+    if(L>P.Lr) plateXY([[P.Lr,P.H],[L+0.5,P.H],[L+0.5,P.H+0.06],[P.Lr,P.H+0.06]],-0.9,1.8,'plafond',null,0);
+  } else box(-0.22,L+0.5,P.H,P.H+0.06,-0.9,0.9,'plafond',null,0);
+  /* traçage */
+  [-hT,hT].forEach(z=>{
+    box(0,L,0.0005,0.0025,z-0.003,z+0.003,'trace',null,0);
+    const tp=topPts(L,0,0), bt=topPts(L,0,0.004).reverse();
+    plateXY(tp.concat(bt),z-0.003,0.006,'trace',null,0);
+  });
+  /* plaques : bords (pour savoir où il faut des montants) */
+  const allEdges=new Set();
+  [[-1,V.A],[1,V.B]].forEach(([f,list])=>list.forEach((k,i)=>faceEdges(f,i).forEach(x=>{if(x>0.05&&x<L-0.05) allEdges.add(x);})));
+  /* montants */
+  let xs=[]; for(let k=1;k*P.e<L-0.06;k++) xs.push(+(k*P.e).toFixed(4));
+  allEdges.forEach(x=>{ if(xs.every(m=>Math.abs(m-x)>0.01)) xs.push(x); });
+  if(V.ramp && P.Lr<L-0.06 && xs.every(x=>Math.abs(x-P.Lr)>0.06)) xs.push(P.Lr);
+  let imp=[];
+  if(door){ imp=xs.filter(x=>x>door.d0-0.05&&x<door.d1+0.05); xs=xs.filter(x=>!(x>door.d0-0.05&&x<door.d1+0.05)); if(imp.every(x=>Math.abs(x-DOOR.c)>0.01)) imp.push(DOOR.c); }
+  xs.push(L-AIL/2); xs.sort((a,b)=>a-b); D.montX=xs; D.impX=imp;
+  const y0=BAND+TH+0.001, ytop=x=>top(x)-BAND-TH-0.004;
+  V.lines.forEach(zc=>{
+    const sg=Math.sign(zc), exO=V3(0,0,sg*0.2);
+    /* rails */
+    const segs=door?[[0,door.d0-0.035],[door.d1+0.035,L]]:[[0,L]];
+    segs.forEach(([a,b])=>{D.rails+=supportRail(a,0,b,0,zc,1,'rail_bas',exO,1);});
+    if(V.ramp){ D.rails+=supportRail(0,P.h1,P.Lr,P.H,zc,-1,'rail_haut',exO,1); if(L>P.Lr) D.rails+=supportRail(P.Lr,P.H,L,P.H,zc,-1,'rail_haut',exO,1); }
+    else D.rails+=supportRail(0,P.H,L,P.H,zc,-1,'rail_haut',exO,1);
+    const yb=BAND+TH+0.002, yt=top(0)-BAND-TH-0.002;
+    D.depart+=supportRail(0,yb,0,yt,zc,-1,'depart',exO,1);
+    /* montants */
+    xs.forEach((x,i)=>{
+      if(V.dbl){ const xm=i===xs.length-1?L-AIL:x; D.montH+=montantDbl(xm,zc,y0,'montant',exO,2,ytop); D.nMont+=2; }
+      else { D.montH+=montant(x,zc,y0,'montant',exO,2,ytop); D.nMont++; }
+    });
+    if(door){
+      const yr=ytop(door.d0);
+      plateXY([[door.d0-0.035,y0],[door.d0,y0],[door.d0,yr],[door.d0-0.035,yr]],zc-OSM/2,OSM,'montant_renf',exO,2);
+      plateXY([[door.d1,y0],[door.d1+0.035,y0],[door.d1+0.035,yr],[door.d1,yr]],zc-OSM/2,OSM,'montant_renf',exO,2);
+      rail(door.d0-0.035,door.h,door.d1+0.035,door.h,zc,1,'linteau',exO,2);
+      imp.forEach(x=>{montant(x,zc,door.h+TH+0.002,'imposte',exO,2,ytop); D.nImp++;});
+    }
+    /* isolant */
+    if(V.iso){
+      const di=door?{d0:door.d0-0.04,d1:door.d1+0.04,h:door.h+0.035}:null;
+      const poly=piecePoly(0.03,L-0.02,0.035,di,0.035);
+      plateXY(poly,zc-0.0225,0.045,'isolant',V3(0,0,sg?sg*0.42:-0.3),5); D.isoArea+=area(poly);
+    }
+    if(V.renfort){ const a=xs.find(x=>x>=1.0), b=xs[xs.indexOf(a)+1]; if(a&&b) box(a+(V.dbl?0.037:0.019),b-(V.dbl?0.037:0.019),0.80,0.92,zc-0.02,zc+0.02,'renfort',exO,3); D.renf=[a,b]; }
+  });
+  if(door){
+    const zz=hT+0.008;
+    box(door.d0,door.d0+0.03,0,door.h,-zz,zz,'huisserie',null,2);
+    box(door.d1-0.03,door.d1,0,door.h,-zz,zz,'huisserie',null,2);
+    box(door.d0,door.d1,door.h-0.03,door.h,-zz,zz,'huisserie',null,2);
+  }
+  /* plaques */
+  const baseEx=V.lines.length>1?0.75:0.6;
+  [[-1,V.A,'A'],[1,V.B,'B']].forEach(([f,list,F])=>{
+    list.forEach((kind,i)=>{
+      const zIn=halfO+PL*i, z0=f<0?-(zIn+PL):zIn, edges=faceEdges(f,i), ex=V3(f>0?(0.45+0.2*i)*L:0,0,f*(baseEx+0.22*i));
+      for(let j=0;j<edges.length-1;j++){
+        const xa=edges[j]+(j>0?0.0012:0), xb=edges[j+1]-(j+1<edges.length-1?0.0012:0);
+        const poly=piecePoly(xa,xb,JEU,door,0.002);
+        plateXY(poly,z0,PL,kind,ex,f<0?4:6,f); D.pieces[F]++; D.plArea+=area(poly);
+      }
+      if(i===list.length-1){ D.edges[F]=edges; D['zOut'+F]=f<0?z0:z0+PL; D['ex'+F]=ex; }
+    });
+  });
+  D.faceArea=area(piecePoly(0,L,0,door,0));
+  /* joints */
+  ['A','B'].forEach(F=>{
+    const f=F==='A'?-1:1, e=D.edges[F], z=D['zOut'+F], ex=D['ex'+F].clone().add(V3(0,0,f*0.12));
+    e.slice(1,-1).forEach(x=>{
+      const yb=door&&x>door.d0&&x<door.d1?door.h:JEU;
+      box(x-0.025,x+0.025,yb,top(x)-0.002,f<0?z-0.0008:z,f<0?z:z+0.0008,'joint',ex,7,f);
+    });
+  });
+  /* vis (face B, couche extérieure) */
+  const pos=[]; const vx=[0.014].concat(xs,imp);
+  vx.forEach(x=>{ for(let y=0.15;y<top(x)-0.08;y+=0.30){ if(door&&x>door.d0-0.05&&x<door.d1+0.05&&y<door.h+0.05) continue; pos.push([x,y]); } });
+  const vg=new T.CylinderGeometry(0.006,0.006,0.0016,10); vg.rotateX(Math.PI/2);
+  const vm=new T.InstancedMesh(vg,mat('vis'),pos.length); const mm=new T.Matrix4();
+  pos.forEach((p,i)=>{mm.makeTranslation(p[0],p[1],D.zOutB+0.0007); vm.setMatrixAt(i,mm);});
+  add(vm,'vis',D.exB.clone(),6,1); vm.userData.anchor=V3(pos[2][0],pos[2][1],D.zOutB); D.nVis=pos.length;
+  /* gaine + boîtier */
+  const gx=door?1.05:0.9, gy=door?1.0:0.3, zg=V.lines[V.lines.length-1];
+  const gl=top(gx)-0.05-(gy+0.04);
+  const gg=new T.CylinderGeometry(0.010,0.010,gl,12); const gm=new T.Mesh(gg,mat('gaine')); gm.position.set(gx,gy+0.04+gl/2,zg); add(gm,'gaine',null,3);
+  const bg=new T.CylinderGeometry(0.034,0.034,0.042,24); bg.rotateX(Math.PI/2); const bm=new T.Mesh(bg,mat('boitier')); bm.position.set(gx,gy,D.zOutB-0.02); add(bm,'boitier',D.exB.clone(),6,1);
+  /* SPEC */
+  if(V.spec){ const xa=Math.max(0.05,L-1.25); plateXY([[xa,JEU],[L-0.02,JEU],[L-0.02,2.0],[xa,2.0]],D.zOutA-0.0012,0.0011,'spec',D.exA.clone().add(V3(0,0,-0.2)),7,-1); D.specA=(L-0.02-xa)*(2.0-JEU); }
+  meshes.forEach(m=>{ if(m.geometry.boundingBox===null) m.geometry.computeBoundingBox(); });
+  applyState(); buildList(); updateGeoUI(); drawSVGs();
+  if(selKind && !meshes.some(m=>m.userData.kind===selKind)) select(null);
+}
+
+/* ---------- État d'affichage ---------- */
+let mode='ex', phase=0, explodeF=0, selKind=null, anim=null, quizActive=false, quizPick=null;
+function visibleByLayer(u){
+  if(u.kind==='plaque'||u.kind==='plaqueH1') return u.face<0?layerOn.faceA:layerOn.faceB;
+  if(u.kind==='spec') return layerOn.finitions && layerOn.faceA;
+  return layerOn[LAYER_OF[u.kind]];
+}
+function applyState(){
+  const supTrans=(mode==='ex'&&explodeF>0.03)||anim;
+  meshes.forEach(m=>{
+    const u=m.userData; let v, f=explodeF;
+    if(anim){ v=u.ph<anim.p || (u.ph===anim.p); f = u.ph<anim.p?0:(u.ph===anim.p? 1-ease(anim.t):1); if(u.ph===0) f=0; if(u.ph>anim.p) v=false; }
+    else if(mode==='ph'){ v=u.ph<=phase; f=0; }
+    else v=visibleByLayer(u);
+    m.visible=v;
+    m.position.copy(u.base).addScaledVector(u.ex,f);
+    const mt=m.material;
+    if(u.kind==='sol'||u.kind==='mur'){ mt.transparent=!!supTrans; mt.opacity=supTrans?0.3:1; mt.depthWrite=!supTrans; }
+    if(u.kind==='plaque'||u.kind==='plaqueH1'){ const tr=layerOn.transp; mt.transparent=tr; mt.opacity=tr?0.28:1; mt.depthWrite=!tr; }
+    if(mt.emissive){ mt.emissive.setHex(u.kind===selKind?0x7a3410:0x000000); }
+  });
+}
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+
+/* ---------- Caméra ---------- */
+let camAnim=null;
+function views(){
+  const L=P.L,H=P.H,S=Math.max(L,H),c=V3(L/2,H/2,0);
+  const v={
+    '3/4':[c.clone().add(V3(-0.75*S,0.4*S,1.05*S)),c.clone().add(V3(0.1*L,0,0))],
+    'Face':[c.clone().add(V3(0,0,1.75*S)),c],
+    'Tranche':[V3(L+1.5,H*0.55,0.9),V3(L-0.3,H*0.45,0)],
+    'Dessus':[V3(L/2,H+1.8*S,0.02),V3(L/2,0,0)],
+    'Pied':[V3(L*0.55+0.45,0.45,0.7),V3(L*0.55,0.05,0)]
+  };
+  const det={
+    ramp:['Reprise rail haut',[V3(0.42,P.h1+0.12,0.38),V3(0.03,P.h1-0.04,0)]],
+    porte:['Linteau',[V3(DOOR.c+0.7,DOOR.h+0.4,1.4),V3(DOOR.c,DOOR.h,0)]],
+    sad:['Double ossature',[V3(L+0.55,0.45,0.55),V3(L-0.05,0.15,0)]],
+    sdb:['Renfort lavabo',[V3(1.5,1.2,-1.4),V3(1.5,0.86,0)]],
+    v72:['Boîtier',[V3(1.3,0.55,0.9),V3(0.9,0.3,0)]],
+    v98:['Couches de plaques',[V3(L+0.5,0.5,0.5),V3(L-0.05,0.25,0)]]
+  }[vk];
+  v[det[0]]=det[1]; v[det[0]].transp=['ramp','porte','sdb'].includes(vk);
+  return v;
+}
+function goView(name,instant){
+  const v=views()[name]; if(!v) return;
+  if(v.transp&&!quizActive){ layerOn.transp=true; layerOn.isolant=false; buildLayers(); applyState(); }
+  if(instant){camera.position.copy(v[0]); controls.target.copy(v[1]); controls.update(); return;}
+  camAnim={p0:camera.position.clone(),t0:controls.target.clone(),p1:v[0].clone(),t1:v[1].clone(),t:0};
+}
+function buildViews(){
+  const b=$('views'); b.innerHTML='';
+  Object.keys(views()).forEach(n=>{const x=document.createElement('button'); x.className='btn'; x.textContent=n; x.onclick=()=>goView(n); b.appendChild(x);});
+}
+
+/* ---------- Étiquettes ---------- */
+const labelsEl=$('labels'); const labelDivs={};
+function labelKinds(){
+  if(quizActive) return [];
+  const s=new Set();
+  if(mode==='ph'&&!anim){ meshes.forEach(m=>{ if(m.userData.ph===phase && m.userData.kind!=='sol'&&m.userData.kind!=='mur'&&m.userData.kind!=='plafond') s.add(m.userData.kind);}); }
+  else if(anim){ meshes.forEach(m=>{ if(m.userData.ph===anim.p&&anim.p>0) s.add(m.userData.kind);}); }
+  else if(layerOn.labels){ meshes.forEach(m=>{ if(m.visible && !['sol','mur','plafond','rampant','trace'].includes(m.userData.kind)) s.add(m.userData.kind);}); }
+  if(selKind) s.add(selKind);
+  return [...s];
+}
+const tmpV=new T.Vector3();
+function anchorOf(kind){
+  const list=meshes.filter(m=>m.userData.kind===kind&&m.visible); if(!list.length) return null;
+  let m=list[Math.floor(list.length/2)];
+  if(kind==='plaque'||kind==='plaqueH1'){ const b=list.filter(x=>x.userData.face>0); m=(b.length?b:list)[Math.floor((b.length?b:list).length/2)]; }
+  if(m.userData.anchor) return m.userData.anchor.clone().add(m.position);
+  const bb=m.geometry.boundingBox; bb.getCenter(tmpV); return tmpV.clone().add(m.position);
+}
+function updateLabels(){
+  const ks=labelKinds(); const w=viewer.clientWidth,h=viewer.clientHeight;
+  Object.keys(labelDivs).forEach(k=>{ if(!ks.includes(k)) labelDivs[k].style.display='none'; });
+  const placed=[];
+  ks.sort((a,b)=>(b===selKind)-(a===selKind));
+  ks.forEach(k=>{
+    let d=labelDivs[k]; if(!d){ d=document.createElement('div'); d.className='lab'; d.textContent=K[k].name; labelsEl.appendChild(d); labelDivs[k]=d; }
+    const a=anchorOf(k); if(!a){d.style.display='none';return;}
+    a.project(camera); if(a.z>1){d.style.display='none';return;}
+    const px=(a.x+1)/2*w, py=(1-a.y)/2*h, lw=K[k].name.length*6.6+18;
+    const r=[px-lw/2,py-30,px+lw/2,py-6];
+    if(placed.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1])){d.style.display='none';return;}
+    placed.push(r);
+    d.style.display='block'; d.classList.toggle('sel',k===selKind);
+    d.style.left=px+'px'; d.style.top=py+'px';
+  });
+}
+
+/* ---------- Sélection ---------- */
+const ray=new T.Raycaster(), mouse=new T.Vector2(); let down=null;
+renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
+renderer.domElement.addEventListener('pointerup',e=>{
+  if(!down) return; const mv=Math.hypot(e.clientX-down[0],e.clientY-down[1]); down=null; if(mv>6) return;
+  const k=pick(e); if(quizActive&&quizPick){ quizPick(k); return; } select(k);
+});
+renderer.domElement.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; renderer.domElement.style.cursor=pick(e)?'pointer':'grab'; });
+function pick(e){
+  const r=renderer.domElement.getBoundingClientRect(); mouse.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+  ray.setFromCamera(mouse,camera);
+  const cand=meshes.filter(m=>m.visible && !['plafond','rampant'].includes(m.userData.kind) && !(layerOn.transp&&(m.userData.kind==='plaque'||m.userData.kind==='plaqueH1'||m.userData.kind==='joint'||m.userData.kind==='spec')));
+  const hit=ray.intersectObjects(cand,false)[0]; return hit?hit.object.userData.kind:null;
+}
+function select(k){ selKind=k; applyState(); showFiche(); document.querySelectorAll('#list li').forEach(li=>li.classList.toggle('sel',li.dataset.k===k)); }
+function cotes(k){
+  const L=P.L;
+  switch(k){
+    case 'montant': return V.dbl?`${D.montX.length} paires de montants doublés dos à dos par ossature (${D.nMont} profilés en tout${V.lines.length>1?', 2 ossatures':''}), entraxe ${fmt(P.e)} m.`:`${D.montX.length} montants par ossature, entraxe ${fmt(P.e)} m.`;
+    case 'rail_bas': return `${fmt(V.door?(L-DOOR.w-0.07):L)} m par ossature${V.door?' (coupé au droit de la porte)':''}.`;
+    case 'rail_haut': return V.ramp?`Partie inclinée ${fmt(Math.hypot(P.Lr,P.H-P.h1))} m (pente ${fmt(Math.atan((P.H-P.h1)/P.Lr)*180/Math.PI,0)}°) + partie horizontale ${fmt(Math.max(0,L-P.Lr))} m.`:`${fmt(L)} m par ossature.`;
+    case 'depart': return `Hauteur ${fmt(top(0))} m${V.ramp?' : il s’arrête sous le rampant, là où commence le rail haut incliné':''}.`;
+    case 'plaque': case 'plaqueH1': return `Épaisseur 12,5 mm. ${D.pieces.A+D.pieces.B} morceaux posés dans la maquette (toutes faces).`;
+    case 'isolant': return `${fmt(D.isoArea)} m² posés (porte et bords déduits).`;
+    case 'bande': return `${fmt(D.bande)} m de bande dans la maquette.`;
+    case 'vis': return `${D.nVis} vis sur la face B (tous les 30 cm environ sur chaque montant).`;
+    case 'linteau': case 'montant_renf': case 'huisserie': return `Réservation de porte ${fmt(DOOR.w)} × ${fmt(DOOR.h)} m (exemple, à adapter au bloc-porte).`;
+    case 'imposte': return `${D.impX.length} montant(s) d’imposte au-dessus de la porte.`;
+    case 'renfort': return D.renf?`Entre les montants à ${fmt(D.renf[0])} m et ${fmt(D.renf[1])} m, à 0,80 m du sol.`:'';
+    case 'spec': return D.specA?`${fmt(D.specA)} m² dans la zone de douche.`:'';
+    case 'boitier': return V.door?'Interrupteur à 1,00 m du sol, à côté de la porte.':'Prise à 0,30 m du sol.';
+    default: return '';
+  }
+}
+function showFiche(){
+  const f=$('fiche');
+  if(!selKind){ f.innerHTML=`<div class="fam">${V.tab}</div><div class="nm">${V.title}</div><div>${V.desc}</div><div class="tip">Clique sur un élément de la maquette ou dans la liste pour afficher sa fiche.</div>`; return; }
+  const k=K[selKind], c=cotes(selKind);
+  f.innerHTML=`<div class="fam">${k.fam}</div><div class="nm">${k.name}</div><div>${k.def}</div><div class="tip"><b>À retenir :</b> ${k.tip}</div>${c?`<div class="cot"><b>Dans cette maquette :</b> ${c}</div>`:''}`;
+}
+function buildList(){
+  const present=new Set(meshes.map(m=>m.userData.kind)); const fams={};
+  Object.keys(K).forEach(k=>{ if(present.has(k)) (fams[K[k].fam]=fams[K[k].fam]||[]).push(k); });
+  $('list').innerHTML=Object.keys(fams).map(f=>`<div class="fh">${f}</div><ul>${fams[f].map(k=>`<li data-k="${k}">${K[k].name}</li>`).join('')}</ul>`).join('');
+  document.querySelectorAll('#list li').forEach(li=>li.onclick=()=>select(li.dataset.k));
+  showFiche();
+}
+
+/* ---------- Interface ---------- */
+function buildTabs(){
+  $('tabs').innerHTML=''; Object.keys(VARIANTS).forEach(k=>{const b=document.createElement('button'); b.textContent=VARIANTS[k].tab; b.className=k===vk?'on':''; b.onclick=()=>setVariant(k); $('tabs').appendChild(b);});
+}
+function setVariant(k,keepCam){
+  vk=k; if(vk==='porte'&&P.L<3.0) P.L=3.0;
+  if(vk==='ramp'){ P.H=Math.min(P.H,2.8); }
+  buildTabs(); build(); $('vdesc').textContent=V.desc;
+  $('subtypes').innerHTML=vk==='sad'?'<b style="align-self:center">Type :</b> '+Object.keys(SAD_TYPES).map(t=>`<button class="btn ${t===sadT?'on':''}" data-st="${t}">${SAD_TYPES[t].n}</button>`).join(''):'';
+  $('subtypes').hidden=vk!=='sad';
+  document.querySelectorAll('#subtypes [data-st]').forEach(b=>b.onclick=()=>{ sadT=b.dataset.st; applySad(); setVariant('sad',true); }); buildViews(); buildSliders(); renderPhase();
+  if(!keepCam) goView('3/4',true);
+}
+function buildLayers(){
+  $('layers').innerHTML=LAYERS.map(([k,n])=>`<label><input type="checkbox" data-l="${k}" ${layerOn[k]?'checked':''}> ${n}</label>`).join('');
+  document.querySelectorAll('#layers input').forEach(i=>i.onchange=()=>{layerOn[i.dataset.l]=i.checked; applyState();});
+}
+$('exp').oninput=e=>{explodeF=+e.target.value; applyState();};
+$('mEx').onclick=()=>{mode='ex'; $('mEx').classList.add('on'); $('mPh').classList.remove('on'); $('exBox').hidden=false; $('phasebox').hidden=true; applyState();};
+$('mPh').onclick=()=>{mode='ph'; anim=null; $('mPh').classList.add('on'); $('mEx').classList.remove('on'); $('exBox').hidden=true; $('phasebox').hidden=false; renderPhase(); applyState();};
+function renderPhase(){
+  const ph=PHASES[phase]; const extra=ph.x&&ph.x[vk];
+  $('phasebox').innerHTML=`<div class="steps">${PHASES.map((p,i)=>`<button class="btn ${i===phase?'on':''}" data-p="${i}" title="${p.n}">${i+1}</button>`).join('')}
+    <span style="flex:1"></span><button class="btn" id="phPrev" ${phase===0?'disabled':''}>◀ Précédente</button><button class="btn" id="phNext" ${phase===PHASES.length-1?'disabled':''}>Suivante ▶</button></div>
+    <div class="ph-t">Phase ${phase+1} – ${ph.n}</div><div>${ph.t}${extra?' '+extra:''}</div><div class="vig"><b>Point de vigilance :</b> ${ph.v}</div>`;
+  document.querySelectorAll('#phasebox [data-p]').forEach(b=>b.onclick=()=>{phase=+b.dataset.p; renderPhase(); applyState();});
+  $('phPrev').onclick=()=>{phase--; renderPhase(); applyState();};
+  $('phNext').onclick=()=>{phase++; renderPhase(); applyState();};
+}
+$('assemble').onclick=()=>{ if(anim){anim=null; applyState(); return;} anim={p:1,t:0}; $('assemble').textContent='Arrêter'; };
+
+/* ---------- Curseurs et chiffres clés ---------- */
+function buildSliders(){
+  const s=[['L','Longueur de la cloison',vk==='porte'?3.0:1.8,5.4,0.05,'m']];
+  if(V.ramp) s.push(['H','Hauteur sous plafond (partie haute)',2.2,2.8,0.05,'m'],['h1','Hauteur contre le mur (bas du rampant)',0.8,1.8,0.05,'m'],['Lr','Longueur du rampant (en plan)',1.0,4.0,0.05,'m']);
+  else s.push(['H','Hauteur sous plafond',2.3,3.0,0.05,'m']);
+  $('sliders').innerHTML=s.map(([k,n,a,b,st,u])=>`<div class="sl"><label>${n}<span id="v_${k}">${fmt(P[k])} ${u}</span></label><input type="range" data-k="${k}" min="${a}" max="${b}" step="${st}" value="${P[k]}"></div>`).join('')+
+   `<div class="sl"><label>Entraxe des montants</label><div class="bar" style="margin:4px 0 0"><button class="btn ${P.e===0.6?'on':''}" data-e="0.6">0,60 m</button><button class="btn ${P.e===0.4?'on':''}" data-e="0.4">0,40 m</button></div></div>`;
+  document.querySelectorAll('#sliders input').forEach(i=>i.oninput=()=>{
+    const k=i.dataset.k; P[k]=+i.value;
+    if(V.ramp){ if(P.h1>P.H-0.3){P.h1=+(P.H-0.3).toFixed(2);} if(P.Lr>P.L-0.2) P.Lr=+(P.L-0.2).toFixed(2); }
+    buildSliders(); build(); renderPhase();
+  });
+  document.querySelectorAll('#sliders [data-e]').forEach(b=>b.onclick=()=>{P.e=+b.dataset.e; buildSliders(); build();});
+}
+function updateGeoUI(){
+  const nRails=Math.ceil(D.rails/3-1e-9);
+  const keys=[[fmt(D.ep*1000,0)+' mm','Épaisseur totale'],[D.nMont+(V.door?2*V.lines.length:0)+D.nImp,'Montants (renforcés et imposte compris)'],[fmt(D.rails)+' m','Rails haut + bas ('+nRails+' barres de 3 m)'],[fmt(D.faceArea)+' m²','Surface d’une face'],[D.pieces.A+D.pieces.B,'Morceaux de plaques (calepinage)'],[V.iso?fmt(D.isoArea)+' m²':'—','Isolant']];
+  $('keys').innerHTML=keys.map(([b,s])=>`<div class="key"><b>${b}</b><span>${s}</span></div>`).join('');
+  const hMax=V.ramp?P.H:P.H, vd=[];
+  if(hMax<=2.5+1e-6) vd.push(['ok',`Hauteur ${fmt(hMax)} m : des plaques de 2,50 m suffisent, sans raccord horizontal.`]);
+  else vd.push(['warn',`Hauteur ${fmt(hMax)} m : plaques plus longues (2,60 à 3,00 m) ou raccord horizontal avec joints décalés.`]);
+  vd.push(P.e===0.6?['ok','Entraxe 0,60 m : entraxe courant des cloisons distributives.']:['info','Entraxe 0,40 m : cloison plus rigide (grande hauteur, carrelage lourd…). Le choix se fait avec la fiche du système.']);
+  vd.push(['info','Hauteur limite : elle se lit sur la fiche du système (elle dépend des plaques, de l’entraxe et des montants simples ou doublés).']);
+  if(vk==='sad') vd.push(['info','Entre deux logements, l’isolement exigé est d’au moins 53 dB vers une pièce principale et 50 dB vers une cuisine ou une salle d’eau (DnT,A, arrêté du 30 juin 1999).']);
+  if(V.ramp) vd.push(['info',`Pente du rampant : ${fmt(Math.atan((P.H-P.h1)/P.Lr)*180/Math.PI,0)}°. Plus elle est forte, plus la coupe en biais des montants et des plaques est marquée.`]);
+  if(V.door) vd.push(['info','Joint au-dessus de la porte à '+fmt(DOOR.c)+' m : plaques en drapeau, aucun joint dans le prolongement des montants d’huisserie.']);
+  $('verdicts').innerHTML=vd.map(([c,t])=>`<div class="verd ${c}">${t}</div>`).join('');
+}
+
+/* ---------- Dessins SVG ---------- */
+const css=n=>getComputedStyle(document.body).getPropertyValue(n).trim();
+function cote(x1,y1,x2,y2,txt,off,vert){
+  const ink='var(--ink)';
+  if(vert){ const x=x1+off; return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${ink}" stroke-width="1"/><line x1="${x-4}" y1="${y1}" x2="${x+4}" y2="${y1}" stroke="${ink}"/><line x1="${x-4}" y1="${y2}" x2="${x+4}" y2="${y2}" stroke="${ink}"/><text x="${x+6}" y="${(y1+y2)/2+4}" font-size="12" fill="${ink}">${txt}</text>`; }
+  const y=y1+off; return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${ink}" stroke-width="1"/><line x1="${x1}" y1="${y-4}" x2="${x1}" y2="${y+4}" stroke="${ink}"/><line x1="${x2}" y1="${y-4}" x2="${x2}" y2="${y+4}" stroke="${ink}"/><text x="${(x1+x2)/2}" y="${y-4}" font-size="12" text-anchor="middle" fill="${ink}">${txt}</text>`;
+}
+const HATCH=`<defs><pattern id="hb" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#8c857a" stroke-width="1.2"/></pattern><pattern id="hw" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 4 Q2 0 4 4 T8 4" fill="none" stroke="#c9a23a" stroke-width="1"/></pattern></defs>`;
+function drawSVGs(){
+  const L=P.L, door=D.door;
+  /* élévation */
+  const W=560,Hh=310,m=42,s=Math.min((W-2*m-30)/L,(Hh-2*m)/P.H),X=x=>m+x*s,Y=y=>Hh-m-y*s;
+  const out=piecePoly(0,L,0,door,0).map(p=>`${X(p[0])},${Y(p[1])}`).join(' ');
+  let g=`<svg viewBox="0 0 ${W} ${Hh}" xmlns="http://www.w3.org/2000/svg">${HATCH}`;
+  g+=`<rect x="${X(-0.2)}" y="${Y(V.ramp?P.h1:P.H)}" width="${0.2*s}" height="${(V.ramp?P.h1:P.H)*s}" fill="url(#hb)" stroke="#8c857a"/>`;
+  g+=`<polygon points="${out}" fill="color-mix(in srgb,var(--panel) 70%,#dedbd3)" stroke="var(--ink)" stroke-width="2"/>`;
+  D.montX.concat(D.impX).forEach(x=>{const y0=D.impX.includes(x)&&door?door.h:0; g+=`<line x1="${X(x)}" y1="${Y(y0)}" x2="${X(x)}" y2="${Y(top(x))}" stroke="#7a8794" stroke-dasharray="5 4"/>`;});
+  if(door) g+=`<rect x="${X(door.d0)}" y="${Y(door.h)}" width="${DOOR.w*s}" height="${door.h*s}" fill="none" stroke="#5f6d7b" stroke-width="2"/>`;
+  D.edges.B.slice(1,-1).forEach(x=>{const y0=door&&x>door.d0&&x<door.d1?door.h:0; g+=`<line x1="${X(x)}" y1="${Y(y0)}" x2="${X(x)}" y2="${Y(top(x))}" stroke="var(--acc)" stroke-width="2"/>`;});
+  g+=cote(X(0),Y(0),X(L),Y(0),'L = '+fmt(L)+' m',22);
+  g+=cote(X(L),Y(0),X(L),Y(P.H),'H = '+fmt(P.H),12,true);
+  if(V.ramp){ g+=cote(X(0),Y(0),X(0),Y(P.h1),fmt(P.h1),-40,true); g+=cote(X(0),Y(P.H),X(P.Lr),Y(P.H),'rampant '+fmt(P.Lr)+' m',-8); }
+  else { const x1=D.montX[0], x2=D.montX[1]||x1; if(x2>x1) g+=cote(X(x1),Y(P.H),X(x2),Y(P.H),fmt(x2-x1),-8); }
+  g+='</svg>'; $('svgElev').innerHTML=g;
+
+  /* coupe en plan */
+  const W2=1000,H2=V.lines.length>1?250:210,len=Math.min(L,1.35),sx=(W2-290)/len,sz=sx*2,ox=70,cy=H2/2-10;
+  const Xp=x=>ox+x*sx, Zp=z=>cy+z*sz;
+  let p=`<svg viewBox="0 0 ${W2} ${H2}" xmlns="http://www.w3.org/2000/svg">${HATCH}`;
+  p+=`<rect x="${Xp(-0.12)}" y="${Zp(-D.ep/2-0.02)}" width="${0.12*sx}" height="${(D.ep+0.04)*sz}" fill="url(#hb)" stroke="#8c857a"/>`;
+  V.lines.forEach(zc=>{
+    if(V.iso) p+=`<rect x="${Xp(0.03)}" y="${Zp(zc-0.0225)}" width="${(len-0.03)*sx}" height="${0.045*sz}" fill="url(#hw)" opacity=".9"/>`;
+    const zw=OSS/2; // rail de départ (U)
+    p+=`<polyline points="${Xp(0.028)},${Zp(zc-zw)} ${Xp(0.003)},${Zp(zc-zw)} ${Xp(0.003)},${Zp(zc+zw)} ${Xp(0.028)},${Zp(zc+zw)}" fill="none" stroke="#5f6d7b" stroke-width="2.5"/>`;
+    p+=`<rect x="${Xp(0)}" y="${Zp(zc-zw)}" width="${0.003*sx}" height="${OSS*sz}" fill="#37424d"/>`;
+    const cS=(x0,dir)=>{ const x1=x0+dir*AIL,w=OSM/2; return `<polyline points="${Xp(x1)},${Zp(zc-w+0.006)} ${Xp(x1)},${Zp(zc-w)} ${Xp(x0)},${Zp(zc-w)} ${Xp(x0)},${Zp(zc+w)} ${Xp(x1)},${Zp(zc+w)} ${Xp(x1)},${Zp(zc+w-0.006)}" fill="none" stroke="#5f6d7b" stroke-width="2.5"/>`; };
+    D.montX.filter(x=>x<len-0.02).forEach(x=>{ p+=V.dbl?cS(x+0.0008,1)+cS(x-0.0008,-1):cS(x-AIL/2,1); });
+  });
+  [[-1,V.A],[1,V.B]].forEach(([f,list])=>list.forEach((k,i)=>{
+    const zIn=D.halfO+PL*i, z0=f<0?-(zIn+PL):zIn, e=faceEdges(f,i).filter(x=>x<len).concat([len]);
+    for(let j=0;j<e.length-1;j++){ const a=e[j]+(j?0.003:0), b=e[j+1]; p+=`<rect x="${Xp(a)}" y="${Zp(z0)}" width="${(b-a)*sx}" height="${PL*sz}" fill="${k==='plaqueH1'?'#8fbd8a':'#dedbd3'}" stroke="#6b6559" stroke-width=".8"/>`; }
+  }));
+  const zt=D.ep/2;
+  p+=cote(Xp(len)+10,Zp(-zt),Xp(len)+10,Zp(zt),fmt(D.ep*1000,0)+' mm',8,true);
+  p+=cote(Xp(len)+60,Zp(-OSS/2+V.lines[0]),Xp(len)+60,Zp(OSS/2+V.lines[0]),'48',4,true);
+  const zA=-(D.halfO+PL); p+=`<text x="${Xp(len)+92}" y="${Zp(zA)+8}" font-size="12" fill="var(--ink)">plaque 12,5</text>`;
+  if(V.lines.length>1) p+=`<text x="${Xp(len)+92}" y="${Zp(0)+4}" font-size="12" fill="var(--ink)">vide ${fmt(V.vide*1000,0).replace(',5','')} mm</text>`;
+  const m1=D.montX[0], m2=D.montX[1]; if(m2&&m2<len) p+=cote(Xp(m1),Zp(zt),Xp(m2),Zp(zt),'entraxe '+fmt(m2-m1)+' m',26);
+  p+=`<text x="${Xp(0.02)}" y="18" font-size="12" fill="var(--mute)">Face A</text><text x="${Xp(0.02)}" y="${H2-6}" font-size="12" fill="var(--mute)">Face B</text>`;
+  p+='</svg>'; $('svgPlan').innerHTML=p;
+  $('capSad').textContent=V.dbl?' Séparative : deux ossatures séparées par un vide, chacune faite de montants doublés dos à dos.':'';
+
+  /* pied */
+  const W3=460,H3=300,s3=Math.min(1500,(W3-230)/(D.ep+0.06)),cx=W3/2+40,by=H3-50,Xq=z=>cx+z*s3,Yq=y=>by-y*s3*1.0;
+  let q=`<svg viewBox="0 0 ${W3} ${H3}" xmlns="http://www.w3.org/2000/svg">${HATCH}`;
+  q+=`<rect x="10" y="${by}" width="${W3-20}" height="40" fill="url(#hb)" stroke="#8c857a"/>`;
+  const hy=0.12;
+  V.lines.forEach(zc=>{
+    q+=`<rect x="${Xq(zc-OSS/2)}" y="${Yq(BAND)}" width="${OSS*s3}" height="${BAND*s3}" fill="#37424d"/>`;
+    q+=`<polyline points="${Xq(zc-OSS/2)},${Yq(BAND+RAIL_AIL)} ${Xq(zc-OSS/2)},${Yq(BAND)} ${Xq(zc+OSS/2)},${Yq(BAND)} ${Xq(zc+OSS/2)},${Yq(BAND+RAIL_AIL)}" fill="none" stroke="#5f6d7b" stroke-width="3"/>`;
+    q+=`<rect x="${Xq(zc-OSM/2)}" y="${Yq(hy)}" width="${OSM*s3}" height="${(hy-BAND-0.002)*s3}" fill="none" stroke="#9aa3ad" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+    if(V.iso) q+=`<rect x="${Xq(zc-0.0225)}" y="${Yq(hy)}" width="${0.045*s3}" height="${(hy-0.035)*s3}" fill="url(#hw)"/>`;
+  });
+  [[-1,V.A],[1,V.B]].forEach(([f,list])=>list.forEach((k,i)=>{ const zIn=D.halfO+PL*i, z0=f<0?-(zIn+PL):zIn;
+    q+=`<rect x="${Xq(z0)}" y="${Yq(hy)}" width="${PL*s3}" height="${(hy-JEU)*s3}" fill="${k==='plaqueH1'?'#8fbd8a':'#dedbd3'}" stroke="#6b6559"/>`; }));
+  const zr=D.ep/2;
+  q+=cote(Xq(zr)+10,Yq(JEU),Xq(zr)+10,Yq(0),'≈ 10 mm',8,true);
+  q+=`<text x="${Xq(-zr)-8}" y="${Yq(0.004)}" font-size="12" text-anchor="end" fill="var(--ink)">bande résiliente</text>`;
+  q+=`<text x="${Xq(-zr)-8}" y="${Yq(0.03)}" font-size="12" text-anchor="end" fill="var(--ink)">rail bas R48</text>`;
+  q+=`<text x="${Xq(-zr)-8}" y="${Yq(0.09)}" font-size="12" text-anchor="end" fill="var(--ink)">plaque</text>`;
+  q+=`<text x="${W3/2}" y="${by+28}" font-size="12" text-anchor="middle" fill="var(--ink)">sol</text>`;
+  q+='</svg>'; $('svgPied').innerHTML=q;
+}
+
+/* ---------- Exercices ---------- */
+const k=(n,t)=>`<span class="k${n}">${t}</span>`;
+const EXOS=[
+ {t:'1. Les montants',q:'Une cloison 72/48 mesure 4,20 m de long. Les montants sont espacés de 0,60 m (entraxe), avec un emplacement de montant à chaque extrémité. Les montants sont doublés dos à dos. Combien faut-il de montants ?',a:[16],tol:0,svg:'mont',
+  h:'Combien d’espaces de 0,60 m tiennent dans 4,20 m ? Il y a toujours un emplacement de plus que d’espaces, et 2 montants par emplacement.',c:`${k(1,'4,20 ÷ 0,60 = 7 espaces')} (en bleu sur le schéma), donc ${k(2,'7 + 1 = 8 emplacements')} (en orange). Montants doublés : ${k(2,'8')} ${k(3,'× 2')} = <b>16 montants</b>.`},
+ {t:'2. Les rails',q:'Même cloison. Quelle longueur totale de rail faut-il pour le rail bas et le rail haut (en m) ?',a:[8.40],tol:0.005,svg:'rails',
+  h:'Il y a un rail en bas et un rail en haut, chacun sur toute la longueur.',c:`${k(1,'Rail bas 4,20 m')} + ${k(2,'rail haut 4,20 m')} = <b>8,40 m</b>. Les rails sont vendus en barres de 3 m : 8,40 ÷ 3 = 2,8, il faut donc 3 barres.`},
+ {t:'3. Les plaques',q:'La cloison fait 4,20 m × 2,50 m. Elle a une porte de 0,93 m × 2,10 m. Quelle surface de plaques faut-il pour les deux faces (en m², 2 décimales) ?',a:[17.09],tol:0.02,svg:'door',svgN:'door',
+  h:'Calcule la surface d’une face, enlève la porte, puis pense qu’il y a deux faces.',c:`${k(1,'Une face : 4,20 × 2,50 = 10,50 m²')}. ${k(2,'Porte : 0,93 × 2,10 = 1,953 m²')}. ${k(1,'10,50')} − ${k(2,'1,953')} = ${k(3,'8,547 m² par face')}. Deux faces : ${k(3,'8,547')} × 2 = <b>17,09 m²</b>.`,
+  q2:'Une plaque fait 1,20 × 2,50 m. Combien de plaques au minimum, en calculant par la surface ?',a2:[6],tol2:0,
+  c2:`${k(4,'Une plaque : 1,20 × 2,50 = 3,00 m²')}. ${k(3,'17,09')} ÷ ${k(4,'3,00')} = 5,7, donc <b>6 plaques</b> par le calcul. Sur le chantier, on compte au calepinage : les découpes autour de la porte font des chutes. Dans la maquette « Avec porte », il faut 3 plaques entières par face plus une demi-plaque, soit 7 plaques en réutilisant les demi-plaques.`},
+ {t:'4. L’isolant',q:'On isole cette cloison avec de la laine minérale de 45 mm. Quelle surface d’isolant faut-il, porte déduite (en m², 2 décimales) ?',a:[8.55],tol:0.02,svg:'door1',
+  h:'L’isolant est dans le vide de la cloison : il n’y en a qu’une couche, pas une par face.',c:`${k(1,'Cloison : 4,20 × 2,50 = 10,50 m²')} − ${k(2,'porte : 1,953 m²')} = <b>8,55 m²</b> (une seule couche).`},
+ {t:'Bonus. Cloison pignon sous rampant',q:'La cloison mesure 3,60 m de long. Contre le mur elle fait 1,20 m de haut. Le rampant monte jusqu’à 2,50 m sur 2,60 m de longueur, puis le plafond est horizontal. Quelle est la surface d’une face (en m², 2 décimales) ?',a:[7.31],tol:0.02,svg:'ramp',svgN:'ramp',
+  h:'Découpe la cloison en deux formes simples : un trapèze sous le rampant et un rectangle sous le plafond horizontal.',c:`${k(1,'Trapèze : (1,20 + 2,50) ÷ 2 × 2,60 = 4,81 m²')}. ${k(3,'Rectangle : (3,60 − 2,60) × 2,50 = 2,50 m²')}. Total : ${k(1,'4,81')} + ${k(3,'2,50')} = <b>7,31 m²</b>.`,
+  q2:'Les montants sont à 0 ; 0,60 ; 1,20 ; 1,80 ; 2,40 ; 3,00 et 3,60 m, plus un montant au changement de pente (2,60 m). Chaque montant a la hauteur de la cloison à son emplacement. Les montants sont doublés dos à dos. Quelle longueur totale de montants faut-il (en m, sans tenir compte des rails) ?',a2:[33.00],tol2:0.02,
+  h2:'Sous le rampant, la hauteur augmente de 1,30 m sur 2,60 m : de combien monte-t-elle tous les 0,60 m ? N’oublie pas : 2 montants par emplacement.',
+  c2:`La hauteur monte de 0,50 m par mètre, soit 0,30 m tous les 0,60 m. ${k(2,'Sous le rampant : 1,20 + 1,50 + 1,80 + 2,10 + 2,40 = 9,00 m')}. ${k(4,'Sous le plafond : 2,50 (à 2,60 m) + 2,50 + 2,50 = 7,50 m')}. Par emplacement : ${k(2,'9,00')} + ${k(4,'7,50')} = 16,50 m. Montants doublés : 16,50 ${k(3,'× 2')} = <b>33,00 m</b>.`}
+];
+/* schémas neutres de l'énoncé (sans couleurs ni indices) */
+function exSvgN(t){
+  if(t==='door') return `<svg viewBox="-10 0 500 210"><rect x="40" y="30" width="380" height="140" fill="none" stroke="currentColor" stroke-width="2"/><rect x="190" y="52" width="84" height="118" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/>${cote(40,170,420,170,'4,20 m',24)}${cote(420,30,420,170,'2,50 m',10,true)}${cote(190,52,274,52,'0,93',-6)}${cote(190,52,190,170,'2,10',-46,true)}<text x="232" y="120" text-anchor="middle" font-size="12" fill="currentColor">porte</text></svg>`;
+  return `<svg viewBox="-20 0 520 230"><polygon points="40,190 40,122.8 300,50 400,50 400,190" fill="none" stroke="currentColor" stroke-width="2"/>${cote(40,190,400,190,'3,60 m',26)}${cote(40,122.8,40,190,'1,20 m',-58,true)}${cote(400,50,400,190,'2,50 m',10,true)}${cote(40,50,300,50,'2,60 m',-10)}</svg>`;
+}
+function exSvg(t){
+  const tx=(x,y,c,s,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="12" font-weight="600" fill="var(--${c})">${s}</text>`;
+  if(t==='mont'){ let g=`<svg viewBox="0 0 480 150">`;
+    for(let i=0;i<7;i++){ const x=30+i*60; g+=`<rect x="${x}" y="40" width="60" height="60" fill="var(--c1)" fill-opacity="${i%2?.12:.24}"/>${tx(x+30,76,'c1',i+1)}`; }
+    for(let i=0;i<8;i++){ const x=30+i*60; g+=`<line x1="${x}" y1="32" x2="${x}" y2="108" stroke="var(--c2)" stroke-width="5"/>${tx(x,26,'c2','M'+(i+1))}`; }
+    return g+cote(30,108,450,108,'4,20 m',24)+tx(240,146,'c1','espace = 0,60 m')+tx(470,76,'c3','×2','end')+`</svg>`; }
+  if(t==='rails') return `<svg viewBox="0 0 480 190"><rect x="40" y="40" width="380" height="110" fill="none" stroke="currentColor" stroke-dasharray="4 4"/><line x1="40" y1="40" x2="420" y2="40" stroke="var(--c2)" stroke-width="7"/><line x1="40" y1="150" x2="420" y2="150" stroke="var(--c1)" stroke-width="7"/>${tx(230,30,'c2','rail haut 4,20 m')}${tx(230,140,'c1','rail bas 4,20 m')}${cote(40,150,420,150,'4,20 m',26)}</svg>`;
+  if(t==='door'||t==='door1') return `<svg viewBox="-10 0 500 215"><rect x="40" y="30" width="380" height="140" fill="var(--c1)" fill-opacity=".16" stroke="var(--c1)" stroke-width="2"/><rect x="190" y="52" width="84" height="118" fill="var(--panel)" stroke="var(--c2)" stroke-width="2.5"/><rect x="190" y="52" width="84" height="118" fill="var(--c2)" fill-opacity=".25"/>${tx(232,116,'c2','porte')}${tx(232,131,'c2','0,93 × 2,10')}${tx(110,104,'c1',t==='door'?'une face':'cloison')}${tx(110,119,'c1','4,20 × 2,50')}${cote(40,170,420,170,'4,20 m',24)}${cote(420,30,420,170,'2,50 m',10,true)}${cote(190,52,274,52,'0,93',-6)}${cote(190,52,190,170,'2,10',-46,true)}${t==='door'?tx(40,210,'c3','× 2 faces','start'):''}</svg>`;
+  const Y=h=>190-56*h, X=x=>40+100*x, hR=x=>x<2.6?1.2+0.5*x:2.5;
+  let g=`<svg viewBox="-20 0 520 235"><polygon points="${X(0)},190 ${X(0)},${Y(1.2)} ${X(2.6)},${Y(2.5)} ${X(2.6)},190" fill="var(--c1)" fill-opacity=".18" stroke="var(--c1)" stroke-width="2"/><polygon points="${X(2.6)},190 ${X(2.6)},${Y(2.5)} ${X(3.6)},${Y(2.5)} ${X(3.6)},190" fill="var(--c3)" fill-opacity=".2" stroke="var(--c3)" stroke-width="2"/>`;
+  [0,0.6,1.2,1.8,2.4,2.6,3.0,3.6].forEach(x=>{ const c=x<2.5?'c2':'c4'; g+=`<line x1="${X(x)}" y1="190" x2="${X(x)}" y2="${Y(hR(x))}" stroke="var(--${c})" stroke-width="2.5" stroke-dasharray="${x<2.5?'':'5 3'}"/>`; });
+  g+=tx(170,175,'c1','trapèze')+tx(320,175,'c3','rectangle');
+  g+=cote(X(0),190,X(3.6),190,'3,60 m',26)+cote(X(0),Y(1.2),X(0),190,'1,20 m',-58,true)+cote(X(3.6),Y(2.5),X(3.6),190,'2,50 m',10,true)+cote(X(0),Y(2.5),X(2.6),Y(2.5),'2,60 m',-10);
+  return g+`</svg><div class="cap"><span class="k2">Montants sous le rampant</span> · <span class="k4">montants sous le plafond</span></div>`;
+}
+const parseNum=s=>parseFloat(String(s).replace(/\s/g,'').replace(',','.'));
+function exField(id,ans,tol,corr,hint){
+  return `<div class="row"><input type="text" inputmode="decimal" id="${id}" placeholder="ta réponse"><button class="btn acc" data-chk="${id}">Vérifier</button><button class="btn" data-hint="${id}">Indice</button></div><div class="hint" id="${id}h" hidden>${hint}</div><div class="fb" id="${id}f"></div><div class="corr" id="${id}c" hidden>${corr}</div>`;
+}
+function buildExos(){
+  const box=$('exList'); const reg={};
+  box.innerHTML=EXOS.map((e,i)=>{ reg['e'+i]=[e.a,e.tol]; if(e.q2) reg['e'+i+'b']=[e.a2,e.tol2];
+    return `<div class="ex"><h3>${e.t}</h3><div>${e.q}</div>${e.svgN?`<div id="sv${i}">${exSvgN(e.svgN)}</div>`:''}${exField('e'+i,e.a,e.tol,(e.svgN?'':exSvg(e.svg))+e.c,e.h)}${e.q2?`<div style="margin-top:12px">${e.q2}</div>${exField('e'+i+'b',e.a2,e.tol2,e.c2,e.h2||e.h)}`:''}</div>`; }).join('');
+  box.querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{$(b.dataset.hint+'h').hidden=false;});
+  box.querySelectorAll('[data-chk]').forEach(b=>b.onclick=()=>{
+    const id=b.dataset.chk, v=parseNum($(id).value), [a,tol]=reg[id], f=$(id+'f');
+    if(isNaN(v)){ f.className='fb no'; f.textContent='Écris un nombre.'; return; }
+    const ok=a.some(x=>Math.abs(x-v)<=tol+1e-9);
+    f.className='fb '+(ok?'ok':'no'); f.textContent=ok?'Bravo, c’est juste.':'Ce n’est pas le bon résultat. Relis l’indice et recommence, ou regarde la correction.';
+    $(id+'c').hidden=false;
+    const n=+id.match(/e(\d+)/)[1], ex=EXOS[n]; if(ex.svgN&&$('sv'+n).dataset.c!=='1'){ $('sv'+n).innerHTML=exSvg(ex.svg); $('sv'+n).dataset.c='1'; }
+  });
+}
+
+/* ---------- Quiz ---------- */
+const CLICKQ=[
+ ['rail_bas','v72','le rail bas'],['montant','v98','un montant'],['bande','v72','la bande résiliente'],['isolant','v98','l’isolant'],
+ ['depart','ramp','le rail de départ fixé au mur'],['rail_haut','ramp','le rail haut incliné'],['linteau','porte','la traverse haute (linteau)'],
+ ['montant_renf','porte','un montant renforcé d’huisserie'],['imposte','porte','un montant d’imposte'],['huisserie','porte','l’huisserie'],
+ ['plaqueH1','sdb','une plaque hydrofuge H1'],['renfort','sdb','le renfort pour le lavabo'],['spec','sdb','le SPEC (protection à l’eau)'],
+ ['boitier','v72','le boîtier électrique'],['gaine','v98','la gaine électrique'],['joint','v72','une bande à joint'],['vis','v72','une vis']
+];
+const QCM=[
+ ['Dans « cloison 72/48 », que veulent dire les deux nombres ?',['72 mm d’épaisseur totale, montants de 48 mm','72 cm de haut, 48 cm de large','72 vis par plaque, 48 cm d’entraxe','72 kg/m², 48 dB'],'72 mm = épaisseur finie de la cloison ; 48 mm = largeur des montants. 48 + 2 × 12,5 ≈ 72.'],
+ ['Quel est l’entraxe courant des montants d’une cloison distributive ?',['0,60 m','0,30 m','0,90 m','1,20 m'],'0,60 m, soit la moitié de la largeur d’une plaque (1,20 m) : chaque bord de plaque tombe sur un montant.'],
+ ['À quoi sert la bande résiliente sous les rails ?',['Limiter la transmission des bruits et rendre le contact étanche à l’air','Coller le rail au sol sans cheville','Protéger le rail de la rouille','Remplacer l’isolant'],'Elle coupe le contact direct entre l’ossature et la structure et ferme les fuites d’air.'],
+ ['Quel est le bon ordre de montage ?',['Traçage, rails, montants, 1re face, isolant, 2e face, joints','Rails, traçage, 1re face, montants, isolant, joints, 2e face','Traçage, montants, rails, isolant, 1re face, joints, 2e face','Rails, montants, isolant, joints, 1re face, 2e face, traçage'],'On trace, on pose l’ossature, on ferme une face, on isole, on ferme l’autre face, puis on traite les joints.'],
+ ['Pourquoi décale-t-on les joints de plaques d’une couche à l’autre et d’une face à l’autre ?',['Pour éviter un point faible : fissure ou passage du bruit','Pour utiliser moins de vis','Pour que les plaques sèchent plus vite','Parce que les plaques n’ont pas la même largeur'],'Des joints alignés créent une ligne faible qui fissure et laisse passer le son.'],
+ ['Quelle cloison pose-t-on entre deux logements ?',['Une séparative à double ossature (type SAD)','Une 72/48 sans isolant','Une cloison en une seule plaque','Une cloison sans rail haut'],'L’isolement exigé entre logements est élevé (53 dB vers une pièce principale) : il faut une séparative.'],
+ ['Qu’est-ce qui caractérise la cloison SAD ?',['Deux ossatures indépendantes qui ne se touchent pas','Des montants deux fois plus larges','Des plaques collées sans vis','Une seule plaque par face'],'Les deux ossatures (montants doublés dos à dos) sont désolidarisées : la vibration d’une face ne passe pas directement à l’autre.'],
+ ['Où pose-t-on une plaque hydrofuge H1 ?',['Dans les pièces humides comme la salle d’eau','Seulement au plafond','Autour des portes','Dans les cloisons coupe-feu'],'La H1 résiste mieux à l’humidité. Dans la zone de douche, on ajoute un SPEC avant le carrelage.'],
+ ['Autour d’une porte, où doit tomber le joint des plaques ?',['Au-dessus de la porte, pas dans le prolongement des montants','Exactement dans le prolongement des montants d’huisserie','Au milieu de la porte, au sol','Il ne faut aucune plaque au-dessus de la porte'],'Plaques découpées en drapeau : un joint dans le prolongement du tableau fissure à l’angle.'],
+ ['Sous rampant, comment sont les montants ?',['Coupés en biais selon la pente et emboîtés dans le rail haut incliné','Tous de la même hauteur','Posés à l’horizontale','Vissés directement dans la couverture'],'Chaque montant est mesuré à sa place, coupé en biais et emboîté dans le rail haut qui suit la pente.'],
+ ['Par où passent les gaines électriques ?',['Dans le vide de la cloison, par les lumières des montants, avant la 2e face','Collées sur la plaque','Sous le rail bas','Dans une saignée creusée dans la plaque'],'Les montants ont des trous (lumières) prévus pour le passage des gaines.'],
+ ['Quel espace laisse-t-on entre le bas des plaques et le sol ?',['Environ 1 cm','Aucun, la plaque touche le sol','Environ 5 cm','Environ 10 cm'],'Environ 1 cm, avec un lève-plaque : la plaque ne doit pas toucher le sol (humidité, mouvements).'],
+ ['Pour visser la 2e plaque d’un parement double (98/48), on prend :',['Des vis TTPC 35','Des vis TTPC 25','Des pointes','Des chevilles'],'TTPC 25 pour une plaque, TTPC 35 pour traverser deux plaques et accrocher le montant.'],
+ ['Quand pose-t-on le renfort d’un lavabo suspendu ?',['Avant de fermer la cloison, entre deux montants','Après les joints','Après le carrelage','Jamais : la plaque suffit'],'Une fois la cloison fermée, on ne peut plus fixer de renfort entre les montants.']
+];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function calcQ(){
+  const t=Math.floor(Math.random()*3), L=[2.4,3.0,3.6,4.2,4.8][Math.floor(Math.random()*5)], H=[2.5,2.6][Math.floor(Math.random()*2)];
+  if(t===0) return {type:'calc',q:`Cloison de ${fmt(L)} m, montants doublés dos à dos tous les 0,60 m, avec un emplacement à chaque extrémité. Combien de montants ?`,a:2*(Math.round(L/0.6)+1),tol:0,e:`${fmt(L)} ÷ 0,60 = ${Math.round(L/0.6)} espaces, + 1 = ${Math.round(L/0.6)+1} emplacements, × 2 = ${2*(Math.round(L/0.6)+1)} montants.`};
+  if(t===1) return {type:'calc',q:`Cloison de ${fmt(L)} m de long. Longueur totale des rails haut et bas (en m) ?`,a:2*L,tol:0.01,e:`2 × ${fmt(L)} = ${fmt(2*L)} m.`};
+  return {type:'calc',q:`Cloison de ${fmt(L)} m × ${fmt(H)} m, sans porte. Surface d’une face (en m²) ?`,a:L*H,tol:0.01,e:`${fmt(L)} × ${fmt(H)} = ${fmt(L*H)} m².`};
+}
+let Q=[],qi=0,score=0,qMode='all',answered=false;
+function quizHome(){
+  if(quizActive){ layerOn.transp=false; layerOn.labels=true; buildLayers(); applyState(); }
+  quizActive=false; quizPick=null; viewer.classList.remove('quizon'); $('list').style.visibility='';
+  $('quizBody').innerHTML=`<p style="margin-top:0">15 questions. Pour les questions « Clique », la maquette se règle toute seule : clique sur l’élément demandé dans la vue 3D.</p><div class="bar"><button class="btn acc" data-m="all">Tout mélangé</button><button class="btn" data-m="elem">Éléments 3D</button><button class="btn" data-m="chant">Chantier et calculs</button></div>`;
+  document.querySelectorAll('#quizBody [data-m]').forEach(b=>b.onclick=()=>startQuiz(b.dataset.m));
+}
+function startQuiz(m){
+  qMode=m; qi=0; score=0;
+  const cq=shuffle(CLICKQ).map(c=>({type:'click',kind:c[0],v:c[1],q:'Clique sur '+c[2]+' dans la maquette.'}));
+  const mq=shuffle(QCM).map(c=>({type:'qcm',q:c[0],ok:c[1][0],ch:shuffle(c[1]),e:c[2]}));
+  if(m==='all') Q=shuffle(cq.slice(0,6).concat(mq.slice(0,6),[calcQ(),calcQ(),calcQ()]));
+  else if(m==='elem') Q=cq.slice(0,15);
+  else Q=shuffle(mq.slice(0,12).concat([calcQ(),calcQ(),calcQ()]));
+  quizActive=true; viewer.classList.add('quizon'); $('list').style.visibility='hidden'; select(null); showQ();
+}
+function showQ(){
+  answered=false; const q=Q[qi];
+  let h=`<div class="qhead"><span>Question ${qi+1} / ${Q.length}</span><span>Score : ${score}</span></div><div class="prog"><i style="width:${qi/Q.length*100}%"></i></div><div class="q">${q.q}</div>`;
+  if(q.type==='qcm') h+=`<div class="ch">${q.ch.map(c=>`<button>${c}</button>`).join('')}</div>`;
+  if(q.type==='calc') h+=`<div class="bar"><input type="text" inputmode="decimal" id="qIn" style="font:inherit;width:140px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)"><button class="btn acc" id="qOk">Valider</button></div>`;
+  if(q.type==='click') h+=`<div class="cap">La vue 3D est réglée sur la bonne maquette. Fais tourner la vue si besoin.</div>`;
+  h+=`<div id="qFb"></div><div class="bar" style="margin-top:10px"><button class="btn" id="qNext" hidden>Question suivante ▶</button><button class="btn" id="qStop">Arrêter le quiz</button></div>`;
+  $('quizBody').innerHTML=h; $('qStop').onclick=quizHome; $('qNext').onclick=()=>{qi++; qi<Q.length?showQ():endQuiz();};
+  quizPick=null;
+  if(q.type==='qcm') document.querySelectorAll('#quizBody .ch button').forEach(b=>b.onclick=()=>{ if(answered) return; const ok=b.textContent===q.ok; document.querySelectorAll('#quizBody .ch button').forEach(x=>{ if(x.textContent===q.ok) x.classList.add('good'); }); if(!ok) b.classList.add('badc'); done(ok,q.e); });
+  if(q.type==='calc') $('qOk').onclick=()=>{ if(answered) return; const v=parseNum($('qIn').value); if(isNaN(v)){return;} const ok=Math.abs(v-q.a)<=q.tol+1e-9; done(ok,'Réponse : '+q.e); };
+  if(q.type==='click'){
+    if(mode!=='ex') $('mEx').onclick();
+    setVariant(q.v,true);
+    const inner=!['plaque','plaqueH1','spec','joint','vis','boitier'].includes(q.kind);
+    Object.keys(layerOn).forEach(k=>layerOn[k]=true); layerOn.transp=inner; layerOn.labels=false; buildLayers();
+    explodeF=0.55; $('exp').value=0.55; applyState(); goView(q.kind==='spec'||q.kind==='plaqueH1'||q.kind==='renfort'?'3/4':'3/4');
+    if(q.kind==='spec'||q.kind==='plaqueH1'){ const v=views()['3/4']; v[0].z=-v[0].z; camAnim={p0:camera.position.clone(),t0:controls.target.clone(),p1:v[0],t1:v[1],t:0}; }
+    viewer.scrollIntoView({behavior:'smooth',block:'center'});
+    quizPick=k=>{ if(answered||!k) return; const ok=k===q.kind; selKind=q.kind; applyState(); done(ok,ok?`Oui : ${K[q.kind].name}. ${K[q.kind].def}`:`Non, tu as cliqué sur : ${K[k].name}. L’élément demandé est maintenant en surbrillance.`); };
+  }
+}
+function done(ok,exp){ answered=true; if(ok) score++; $('qFb').innerHTML=`<div class="fb ${ok?'ok':'no'}" style="font-weight:600">${ok?'Bonne réponse !':'Mauvaise réponse.'}</div><div class="qexp">${exp}</div>`; $('qNext').hidden=false; $('qNext').textContent=qi===Q.length-1?'Voir mon score ▶':'Question suivante ▶'; if(Q[qi].type!=='click') $('quizBody').querySelector('.prog i').style.width=((qi+1)/Q.length*100)+'%'; }
+function endQuiz(){
+  quizActive=false; quizPick=null; viewer.classList.remove('quizon'); $('list').style.visibility='';
+  layerOn.transp=false; layerOn.labels=true; buildLayers(); select(null);
+  const n=Q.length, r=score/n;
+  const app=r>=0.9?'Excellent : tu maîtrises les cloisons.':r>=0.7?'Bien : quelques points à revoir dans les fiches.':r>=0.5?'Assez bien : revois les phases de chantier et les fiches des éléments.':'À retravailler : reprends la vue éclatée et les phases, puis recommence.';
+  $('quizBody').innerHTML=`<div class="q">Score : ${score} / ${n}</div><p>${app}</p><div class="bar"><button class="btn acc" id="qAgain">Recommencer</button></div>`;
+  $('qAgain').onclick=quizHome;
+}
+
+/* ---------- Boucle ---------- */
+function resize(){ const w=viewer.clientWidth,h=viewer.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+window.addEventListener('resize',resize);
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(0.05,(now-last)/1000); last=now;
+  if(camAnim){ camAnim.t=Math.min(1,camAnim.t+dt*1.6); const e=ease(camAnim.t); camera.position.lerpVectors(camAnim.p0,camAnim.p1,e); controls.target.lerpVectors(camAnim.t0,camAnim.t1,e); if(camAnim.t>=1) camAnim=null; }
+  if(anim){ anim.t+=dt*1.1; if(anim.t>=1){ anim.p++; anim.t=0; while(anim.p<PHASES.length && !meshes.some(m=>m.userData.ph===anim.p&&visibleByLayer(m.userData))) anim.p++; if(anim.p>=PHASES.length){ anim=null; explodeF=0; $('exp').value=0; $('assemble').textContent='Assembler pièce par pièce'; } } applyState(); }
+  controls.update(); renderer.render(scene,camera); updateLabels();
+  requestAnimationFrame(loop);
+}
+buildLayers(); setVariant('v72'); buildExos(); quizHome(); resize(); requestAnimationFrame(loop);
+window.__app={setVariant,goView,P,get D(){return D},setPhase:p=>{$('mPh').onclick();phase=p;renderPhase();applyState();},setExplode:f=>{explodeF=f;$('exp').value=f;applyState();},select};
+})();
+</script>
+</body>
+</html>
